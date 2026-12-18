@@ -1,0 +1,15 @@
+#cloud-config
+# Pós-configuração das instâncias do pool (Oracle Linux 8/9).
+# Substitui os antigos puppet/setup.pp (Linux) e powershell/post_config.ps1
+# (Windows), que eram de sistemas diferentes e não eram chamados pelo Terraform.
+package_update: true
+package_upgrade: true
+packages:
+  - nginx
+  - dnf-automatic
+runcmd:
+  - systemctl enable --now nginx
+  - firewall-cmd --permanent --add-service=http
+  - firewall-cmd --reload
+  - sed -i 's/^apply_updates.*/apply_updates = yes/' /etc/dnf/automatic.conf
+  - systemctl enable --now dnf-automatic.timer

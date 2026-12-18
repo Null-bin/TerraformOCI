@@ -1,0 +1,14 @@
+# Copie para terraform.tfvars e ajuste. O terraform.tfvars está no .gitignore.
+tenancy_ocid     = "ocid1.tenancy.oc1..xxxx"
+user_ocid        = "ocid1.user.oc1..xxxx"
+fingerprint      = "xx:xx:xx:xx"
+private_key_path = "~/.oci/oci_api_key.pem"
+region           = "sa-saopaulo-1"
+
+compartment_id = "ocid1.compartment.oc1..xxxx"
+subnet_id      = "ocid1.subnet.oc1..xxxx"
+image_id       = "ocid1.image.oc1..xxxx" # Oracle Linux 8/9 da região
+
+# Opcional
+# nsg_ids        = ["ocid1.networksecuritygroup.oc1..xxxx"]
+# ssh_public_key = "ssh-ed25519 AAAA..."
